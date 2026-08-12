@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiat Pandina — Pop, Icon, Cross | CentroAuto VT</title>
+<meta name="description" content="Pop, Icon, Cross: scopri i tre allestimenti della Fiat Pandina, i punti di forza reali e qual è la Pandina più adatta a te. CentroAuto VT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F5F1;
+    --surface:#FFFFFF;
+    --ink:#14151A;
+    --muted:#6B6D70;
+    --line:#E4E2DB;
+    --accent:#C1272D;
+    --accent-ink:#FFFFFF;
+    --pop:#C98A24;
+    --icon:#2E6B67;
+    --cross:#A5461E;
+    --radius-s:8px;
+    --radius-m:16px;
+    --radius-l:26px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Manrope',sans-serif;font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.05;}
+  p{margin:0;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem;}
+  .section{padding:5rem 0;}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);}
+  .lede{color:var(--muted);max-width:56ch;margin-top:.9rem;font-size:1.02rem;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px;}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;transition:transform .15s ease,opacity .15s ease,background .15s ease,color .15s ease;}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);}
+  .btn-primary:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-outline{border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+  .btn-outline-light{border:1.5px solid rgba(255,255,255,.4);color:#fff;}
+  .btn-outline-light:hover{background:#fff;color:var(--ink);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(245,245,241,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .navrow{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;}
+  .brandmark{display:flex;flex-direction:column;line-height:1.2;}
+  .brandmark strong{font-size:.95rem;}
+  .brandmark span{font-size:.72rem;color:var(--muted);}
+
+  /* HERO */
+  .hero{padding:4.5rem 0 3.5rem;}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+  .hero h1{font-size:clamp(2.8rem,6vw,4.4rem);}
+  .hero .lede{margin:1.1rem 0 1.8rem;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1rem;}
+  .hero-price{font-size:.85rem;color:var(--muted);}
+  .hero-price b{color:var(--ink);}
+  .hero-fine{font-size:.72rem;color:var(--muted);max-width:52ch;margin-top:.8rem;}
+  .hero-media{border-radius:var(--radius-l);overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,21,26,.28);aspect-ratio:4/3.2;background:var(--line);}
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+
+  .quicklinks{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.82rem;color:var(--muted);padding-bottom:.4rem;}
+  .quicklinks a{text-decoration:none;color:var(--muted);border-bottom:1px solid transparent;}
+  .quicklinks a:hover{color:var(--ink);border-color:var(--ink);}
+
+  /* STATS */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stats .wrap{display:flex;flex-wrap:wrap;gap:2.2rem 3rem;padding:2.3rem 1.5rem;}
+  .stat b{display:block;font-size:1.5rem;}
+  .stat span{font-size:.8rem;color:var(--muted);}
+
+  /* TRIMS */
+  .tabs{display:flex;gap:2rem;border-bottom:1px solid var(--line);margin-bottom:2.6rem;}
+  .tab{padding:.2rem 0 1rem;font-weight:700;font-size:1.05rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s ease,border-color .2s ease;user-select:none;}
+  .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.55rem;}
+  .dot-pop{background:var(--pop);}
+  .dot-icon{background:var(--icon);}
+  .dot-cross{background:var(--cross);}
+  .trim-radio{position:absolute;opacity:0;pointer-events:none;}
+  .panel{display:none;}
+  #trim-pop:checked ~ .trims-wrap .tabs .tab-pop{color:var(--ink);border-bottom-color:var(--pop);}
+  #trim-icon:checked ~ .trims-wrap .tabs .tab-icon{color:var(--ink);border-bottom-color:var(--icon);}
+  #trim-cross:checked ~ .trims-wrap .tabs .tab-cross{color:var(--ink);border-bottom-color:var(--cross);}
+  #trim-pop:checked ~ .trims-wrap .panels .panel-pop,
+  #trim-icon:checked ~ .trims-wrap .panels .panel-icon,
+  #trim-cross:checked ~ .trims-wrap .panels .panel-cross{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:start;}
+
+  .panel .photo{position:relative;border-radius:var(--radius-l);overflow:hidden;aspect-ratio:4/3.1;background:var(--line);box-shadow:0 24px 50px -28px rgba(20,21,26,.3);}
+  .panel .photo img{width:100%;height:100%;object-fit:cover;}
+  .photo-fallback{display:none;align-items:center;justify-content:center;height:100%;font-weight:800;font-size:1.5rem;color:var(--muted);text-align:center;padding:1rem;}
+  .photo.img-fallback .photo-fallback{display:flex;}
+
+  .panel h3{font-size:1.7rem;margin-bottom:.6rem;}
+  .panel .desc{color:var(--muted);max-width:48ch;margin-bottom:1.5rem;}
+  .panel .strengths{margin-bottom:1.5rem;}
+  .panel .strengths li{padding:.6rem 0;border-top:1px solid var(--line);font-size:.95rem;}
+  .panel .strengths li:first-child{border-top:none;}
+  .panel .meta{display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;color:var(--muted);margin-bottom:1.7rem;}
+  .panel .meta b{color:var(--ink);font-weight:700;}
+  .panel .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem;}
+  .panel .price{font-weight:800;font-size:1.2rem;}
+  .panel .price small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;margin-top:.15rem;}
+  .panel a.more{font-weight:700;font-size:.86rem;text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:2px;}
+
+  /* VIDEO */
+  .video-section .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center;}
+  .video-frame{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 30px 60px -30px rgba(20,21,26,.3);}
+  .video-frame iframe{width:100%;height:100%;border:0;display:block;}
+  .video-caption{font-size:.8rem;color:var(--muted);margin-top:.9rem;}
+
+  /* WHO */
+  .who-section{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .who-list{border-top:1px solid var(--line);margin-top:2rem;}
+  .who-row{display:grid;grid-template-columns:180px 1fr 160px;gap:1.2rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line);}
+  .who-row .name{font-weight:700;}
+  .who-row .name small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;}
+  .who-row .desc{color:var(--muted);font-size:.92rem;}
+  .who-row .rec{font-size:.82rem;font-weight:700;text-align:right;}
+
+  /* COMPARE */
+  .table-scroll{overflow-x:auto;}
+  table.compare{width:100%;border-collapse:collapse;min-width:600px;font-size:.92rem;}
+  table.compare th,table.compare td{text-align:left;padding:.85rem .9rem;border-bottom:1px solid var(--line);}
+  table.compare thead th{font-weight:700;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;}
+  table.compare tbody th{font-weight:600;}
+  table.compare td.yes{color:var(--icon);font-weight:700;}
+  table.compare td.no{color:var(--muted);}
+
+  /* SPECS */
+  .specs-row{display:flex;flex-wrap:wrap;gap:2rem 3rem;padding:2.4rem 0;border-top:1px solid var(--line);}
+  .specs-row div b{display:block;font-size:1.05rem;font-weight:800;}
+  .specs-row div span{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+
+  /* CTA */
+  .cta-final{background:var(--ink);color:#fff;}
+  .cta-final h2{color:#fff;max-width:16ch;}
+  .cta-final .lede{color:rgba(255,255,255,.68);}
+  .cta-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem;}
+
+  footer{padding:2.4rem 0 3rem;}
+  footer .fbrand{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--muted);}
+  footer p{font-size:.74rem;color:var(--muted);max-width:80ch;margin-top:.8rem;}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-media{order:-1;}
+    #trim-pop:checked ~ .trims-wrap .panels .panel-pop,
+    #trim-icon:checked ~ .trims-wrap .panels .panel-icon,
+    #trim-cross:checked ~ .trims-wrap .panels .panel-cross{grid-template-columns:1fr;}
+    .video-section .wrap{grid-template-columns:1fr;}
+    .video-frame{order:-1;}
+    .who-row{grid-template-columns:1fr;gap:.3rem;}
+    .who-row .rec{text-align:left;}
+    .section{padding:3.4rem 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <strong>CentroAuto VT</strong>
+      <span>Fiat Pandina — Pop · Icon · Cross</span>
+    </div>
+    <a class="btn btn-primary" href="#cta">Prenota test drive</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Fiat · Segmento A · MY26 Hybrid</p>
+      <h1>Pandina</h1>
+      <p class="lede">La city car italiana scelta da generazioni di automobilisti. Tre allestimenti, un solo obiettivo: la Pandina giusta per la tua vita in città.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#cta">Prenota un test drive</a>
+        <a class="btn btn-outline" href="#allestimenti">Scopri gli allestimenti</a>
+      </div>
+      <p class="hero-price">Promo Hybrid Pop da <b>9.950€*</b> · listino da <b>15.950€</b></p>
+      <p class="hero-fine">*Anticipo 1.699€, rata finale 8.011€, TAN fisso 8,99% – TAEG 13,71%, con finanziamento e rottamazione. Promozione a tempo: verifica condizioni in concessionaria.</p>
+    </div>
+    <div class="hero-media">
+      <img src="https://www.fiat.it/content/dam/fiat2023/cross/model-header/pandina/mobile.jpg" alt="Fiat Pandina" loading="lazy" onerror="this.remove();">
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:2.2rem;">
+    <div class="quicklinks">
+      <a href="#allestimenti">Allestimenti</a>
+      <a href="#video">Video</a>
+      <a href="#target">A chi si rivolge</a>
+      <a href="#confronto">Confronto</a>
+      <a href="#cta">Contatti</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats reveal">
+  <div class="wrap">
+    <div class="stat"><b>1980 → 2026</b><span>46 anni di storia</span></div>
+    <div class="stat"><b>8,5 milioni</b><span>Panda vendute dal 1980</span></div>
+    <div class="stat"><b>Pomigliano d'Arco</b><span>Made in Italy</span></div>
+    <div class="stat"><b>~90.000</b><span>immatricolazioni in Italia nel 2025</span></div>
+  </div>
+</section>
+
+<section id="allestimenti" class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Tre caratteri, una city car</p>
+      <h2>Scegli il tuo allestimento</h2>
+      <p class="lede">Tocca Pop, Icon o Cross per vedere dotazioni, punti di forza e a chi lo consigliamo in concessionaria.</p>
+    </div>
+
+    <input type="radio" name="trim" id="trim-pop" class="trim-radio" checked>
+    <input type="radio" name="trim" id="trim-icon" class="trim-radio">
+    <input type="radio" name="trim" id="trim-cross" class="trim-radio">
+
+    <div class="trims-wrap reveal" style="margin-top:2.6rem;">
+      <div class="tabs">
+        <label class="tab tab-pop" for="trim-pop"><span class="dot dot-pop"></span>Pop</label>
+        <label class="tab tab-icon" for="trim-icon"><span class="dot dot-icon"></span>Icon</label>
+        <label class="tab tab-cross" for="trim-cross"><span class="dot dot-cross"></span>Cross</label>
+      </div>
+
+      <div class="panels">
+
+        <article class="panel panel-pop">
+          <div class="photo">
+            <img src="https://www.fiat.it/content/dam/fiat2023/cross/models/pandina/pandina/discover-all-versions/trim-comparison/panda-classic/giugno-25/mobile.jpg" alt="Fiat Pandina Pop" loading="lazy" onerror="this.parentElement.classList.add('img-fallback');this.remove();">
+            <span class="photo-fallback">PANDINA POP</span>
+          </div>
+          <div>
+            <h3>L'essenziale, fatto bene</h3>
+            <p class="desc">Cerchi 14'' con coppa argentata, paraurti in tinta con inserti neri, sedili in tessuto nero con monogramma FIAT e pacchetto di sicurezza completo già di serie.</p>
+            <ul class="strengths">
+              <li>Il prezzo d'accesso più basso di tutta la gamma Pandina</li>
+              <li>Sicurezza di serie: frenata automatica d'emergenza, mantenimento di corsia, riconoscimento dei segnali stradali</li>
+              <li>Facile e leggera da assicurare, pensata anche per chi ha appena preso la patente</li>
+            </ul>
+            <div class="meta">
+              <div><b>Ideale per —</b> il tragitto casa-lavoro in centro, la prima auto dopo la patente, la spesa sotto casa.</div>
+              <div><b>Target —</b> neopatentati 18-26 anni, seconda auto di famiglia dal budget contenuto.</div>
+            </div>
+            <div class="foot">
+              <div class="price">15.950€<small>promo da 9.950€*</small></div>
+              <a class="more" href="https://www.fiat.it/modello/pandina/pop">Scheda completa su Fiat.it →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-icon">
+          <div class="photo">
+            <img src="https://www.fiat.it/content/dam/fiat2023/cross/models/pandina/pandina/discover-all-versions/trim-comparison/icon/mobile.jpg" alt="Fiat Pandina Icon" loading="lazy" onerror="this.parentElement.classList.add('img-fallback');this.remove();">
+            <span class="photo-fallback">PANDINA ICON</span>
+          </div>
+          <div>
+            <h3>Lo stile entra in città</h3>
+            <p class="desc">Sedile guida regolabile in altezza, specchietti elettrici e riscaldati, radio DAB con Bluetooth e cruise control: la quotidianità diventa più semplice.</p>
+            <ul class="strengths">
+              <li>Guida più comoda su ogni percorso, grazie al sedile regolabile e al cruise control</li>
+              <li>Smartphone e chiamate in vivavoce senza distrazioni, con Bluetooth di serie</li>
+              <li>Il miglior equilibrio della gamma tra dotazioni e prezzo</li>
+            </ul>
+            <div class="meta">
+              <div><b>Ideale per —</b> il giro scuola-lavoro-spesa di ogni giorno, il weekend in famiglia.</div>
+              <div><b>Target —</b> famiglie urbane 30-50 anni, chi cerca più comfort senza cambiare segmento.</div>
+            </div>
+            <div class="foot">
+              <div class="price">16.900€</div>
+              <a class="more" href="https://www.fiat.it/modello/pandina/icon">Scheda completa su Fiat.it →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-cross">
+          <div class="photo">
+            <img src="https://www.fiat.it/content/dam/fiat2023/cross/models/pandina/pandina/discover-all-versions/trim-comparison/pandina/giugno-25/mobile.jpg" alt="Fiat Pandina Cross" loading="lazy" onerror="this.parentElement.classList.add('img-fallback');this.remove();">
+            <span class="photo-fallback">PANDINA CROSS</span>
+          </div>
+          <div>
+            <h3>Il carattere fuori dagli schemi</h3>
+            <p class="desc">Skid plate, barre tetto nere, cerchi Style da 15'' e touchscreen 7'' con CarPlay e Android Auto: il look da fuoristrada in miniatura, senza perdere l'agilità in città.</p>
+            <ul class="strengths">
+              <li>Il look da fuoristrada in miniatura, senza gli ingombri e i costi di un vero SUV</li>
+              <li>Touchscreen 7'' con Apple CarPlay e Android Auto già di serie</li>
+              <li>Materiali più sostenibili, con tessuto Seaqual ricavato da plastica marina riciclata</li>
+            </ul>
+            <div class="meta">
+              <div><b>Ideale per —</b> la gita fuori porta del weekend, la strada verso la seconda casa in montagna.</div>
+              <div><b>Target —</b> 25-45 anni, tempo libero attivo, chi vuole uno stile da SUV in formato compatto.</div>
+            </div>
+            <div class="foot">
+              <div class="price">19.050€<small>circa*</small></div>
+              <a class="more" href="https://www.fiat.it/modello/pandina/cross">Scheda completa su Fiat.it →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="video-section section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Guardala in azione</p>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.3rem);">Non è solo scheda tecnica</h2>
+      <p class="lede">Lo spot ufficiale Fiat racconta meglio di ogni elenco puntato cosa significa vivere ogni giorno con una Pandina.</p>
+    </div>
+    <div class="reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/tOIoYVSzsdE" title="Spot ufficiale Fiat Pandina" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="video-caption">Campagna ufficiale Fiat Pandina con Piero Chiambretti, 2026</p>
+    </div>
+  </div>
+</section>
+
+<section id="target" class="section">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Il calcolo del target</p>
+      <h2>Qual è la Pandina giusta per te</h2>
+      <p class="lede">Incrociando prezzo, dotazioni e dati di mercato: ecco i profili a cui ci rivolgiamo più spesso in concessionaria.</p>
+    </div>
+    <div class="who-list reveal">
+      <div class="who-row">
+        <div class="name">Neopatentato<small>18-26 anni</small></div>
+        <div class="desc">Prima auto dopo la patente, budget contenuto, facilità di assicurazione.</div>
+        <div class="rec">→ Pop</div>
+      </div>
+      <div class="who-row">
+        <div class="name">Famiglia urbana<small>30-50 anni</small></div>
+        <div class="desc">Auto di tutti i giorni per accompagnare, fare la spesa, muoversi in città.</div>
+        <div class="rec">→ Icon</div>
+      </div>
+      <div class="who-row">
+        <div class="name">Guidatore esperto<small>60+</small></div>
+        <div class="desc">Facilità di manovra e parcheggio, spesso con permuta dell'usato.</div>
+        <div class="rec">→ Pop / Icon</div>
+      </div>
+      <div class="who-row">
+        <div class="name">Weekend explorer<small>25-45 anni</small></div>
+        <div class="desc">Vita attiva, seconda casa fuori città, vuole distinguersi anche nell'aspetto.</div>
+        <div class="rec">→ Cross</div>
+      </div>
+      <div class="who-row">
+        <div class="name">Partita IVA / flotte</div>
+        <div class="desc">Costi di gestione contenuti, uso quotidiano o noleggio a lungo termine.</div>
+        <div class="rec">→ Pop / Icon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="confronto" class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Fianco a fianco</p>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.3rem);">Confronta gli allestimenti</h2>
+    </div>
+    <div class="table-scroll reveal" style="margin-top:2.2rem;">
+      <table class="compare">
+        <thead>
+          <tr><th>Dotazione</th><th>Pop</th><th>Icon</th><th>Cross</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Prezzo di listino da</th><td>15.950€</td><td>16.900€</td><td>~19.050€</td></tr>
+          <tr><th>Cerchi</th><td>14'' coppa argentata</td><td>14'' coppa argentata</td><td>Style 15''</td></tr>
+          <tr><th>Sedile guida regolabile</th><td class="no">—</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
+          <tr><th>Posti</th><td>4 (5 optional)</td><td>4 (5 optional)</td><td>5 di serie</td></tr>
+          <tr><th>Infotainment</th><td>Predisposizione radio</td><td>DAB 5'' Bluetooth</td><td>Touchscreen 7'' CarPlay/Android Auto</td></tr>
+          <tr><th>Cruise Control</th><td class="no">—</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
+          <tr><th>Fendinebbia e fari DRL</th><td class="no">—</td><td class="no">—</td><td class="yes">Sì</td></tr>
+          <tr><th>ADAS di base</th><td class="yes">Sì</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="specs-row reveal">
+      <div><b>1.0 GSE Hybrid</b><span>Motore, 65-70 CV</span></div>
+      <div><b>da 5,0 l/100km</b><span>Consumo dichiarato</span></div>
+      <div><b>da 112 g/km</b><span>CO2</span></div>
+      <div><b>225-870 L</b><span>Bagagliaio</span></div>
+      <div><b>3,69-3,70 m</b><span>Lunghezza</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta-final section">
+  <div class="wrap reveal">
+    <p class="eyebrow" style="color:#fff;opacity:.7;">CentroAuto VT · Concessionaria Fiat</p>
+    <h2>Vieni a provarle tutte e tre</h2>
+    <p class="lede">Pop, Icon o Cross: da CentroAuto VT puoi guidarle nello stesso pomeriggio e scoprire davvero qual è la tua Pandina. Ti aspettiamo per un test drive, senza impegno.</p>
+    <!-- Personalizza qui indirizzo, telefono e orari della concessionaria -->
+    <div class="cta-ctas">
+      <a class="btn btn-primary" href="https://www.centroautovt.it" target="_blank" rel="noopener">Prenota su centroautovt.it</a>
+      <a class="btn btn-outline-light" href="#allestimenti">Rivedi gli allestimenti</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">CENTROAUTO VT — Jeep · Fiat · Alfa Romeo · Lancia · Aixam · Mazda · Usato multimarca</span>
+    <p>Le immagini sono a scopo illustrativo: colori, allestimenti e accessori possono differire da quanto raffigurato. Prezzi IVA inclusa, aggiornati sulla base delle informazioni pubblicate su fiat.it e soggetti a variazione — verifica sempre le condizioni in concessionaria. Pagina dimostrativa realizzata per CentroAuto VT, non sostituisce il sito ufficiale fiat.it.</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
